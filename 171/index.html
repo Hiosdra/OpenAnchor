@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>OpenAnchor</title>
+    <script>document.documentElement.dataset.theme = localStorage.getItem('openanchor-theme') || 'dark';</script>
+    <link rel="icon" type="image/svg+xml" href="/OpenAnchor/171/assets/icon-0bf5rVs7.svg">
+    <link rel="icon" type="image/x-icon" href="/OpenAnchor/171/assets/favicon-ofCH8lQR.ico">
+    <link rel="apple-touch-icon" href="/OpenAnchor/171/assets/icon-192x192-Ce1D98Gh.png">
+
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#07131f">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="OpenAnchor">
+    <meta name="description" content="Morska superapp - Alert Kotwiczny, Grafik Wacht i Egzamin ŻJ/JSM">
+    <link rel="manifest" href="/OpenAnchor/171/manifest.json">
+
+    <!-- Google Fonts: DM Sans + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Unified Theme -->
+
+    <style>.module-card{cursor:pointer;-webkit-touch-callout:none;opacity:1;border-radius:1.25rem;transition:transform .3s cubic-bezier(.16,1,.3,1),box-shadow .3s;position:relative;overflow:hidden}@media (prefers-reduced-motion:no-preference){.module-card{opacity:0;animation:.6s cubic-bezier(.16,1,.3,1) forwards card-enter}.module-card:first-child{animation-delay:.1s}.module-card:nth-child(2){animation-delay:.2s}.module-card:nth-child(3){animation-delay:.3s}.module-card:nth-child(4){animation-delay:.4s}.module-card:nth-child(5){animation-delay:.5s}}@keyframes card-enter{0%{opacity:0;transform:translateY(24px)scale(.97)}to{opacity:1;transform:translateY(0)scale(1)}}.module-card:hover{transform:translateY(-4px)}.module-card:active{transform:scale(.97)}.module-card:before{content:"";-webkit-mask-composite:xor;pointer-events:none;background:linear-gradient(135deg,#ffffff1f,#ffffff05);border-radius:1.25rem;padding:1px;position:absolute;inset:0;-webkit-mask-image:linear-gradient(#fff 0 0),linear-gradient(#fff 0 0);-webkit-mask-position:0 0,0 0;-webkit-mask-size:auto,auto;-webkit-mask-repeat:repeat,repeat;-webkit-mask-clip:content-box,border-box;-webkit-mask-origin:content-box,border-box;-webkit-mask-composite:xor;mask-composite:exclude;-webkit-mask-source-type:auto,auto;mask-mode:match-source,match-source}.module-card-inner{flex-direction:column;height:100%;padding:1.5rem;display:flex;position:relative}.card-anchor{-webkit-backdrop-filter:blur(var(--oa-glass-blur));backdrop-filter:blur(var(--oa-glass-blur));box-shadow:var(--oa-shadow-lg), inset 0 1px 0 #ffffff0d;background:linear-gradient(145deg,#1e3a5fcc 0%,#0f284699 50%,#0a1628e6 100%)}.card-anchor:hover{box-shadow:var(--oa-shadow-xl), inset 0 1px 0 #ffffff14}.card-opencpn{-webkit-backdrop-filter:blur(var(--oa-glass-blur));backdrop-filter:blur(var(--oa-glass-blur));box-shadow:var(--oa-shadow-lg), inset 0 1px 0 #ffffff0d;background:linear-gradient(145deg,#2e1a50cc 0%,#1e0f3799 50%,#120826e6 100%)}.card-opencpn:hover{box-shadow:var(--oa-shadow-xl), inset 0 1px 0 #ffffff14}.card-watch{-webkit-backdrop-filter:blur(var(--oa-glass-blur));backdrop-filter:blur(var(--oa-glass-blur));box-shadow:var(--oa-shadow-lg), inset 0 1px 0 #ffffff0d;background:linear-gradient(145deg,#1a3a2acc 0%,#0f282099 50%,#091a10e6 100%)}.card-watch:hover{box-shadow:var(--oa-shadow-xl), inset 0 1px 0 #ffffff14}.card-exam{-webkit-backdrop-filter:blur(var(--oa-glass-blur));backdrop-filter:blur(var(--oa-glass-blur));box-shadow:var(--oa-shadow-lg), inset 0 1px 0 #ffffff0d;background:linear-gradient(145deg,#3a2a0fcc 0%,#28200a99 50%,#1a1505e6 100%)}.card-exam:hover{box-shadow:var(--oa-shadow-xl), inset 0 1px 0 #ffffff14}.card-sailing{-webkit-backdrop-filter:blur(var(--oa-glass-blur));backdrop-filter:blur(var(--oa-glass-blur));box-shadow:var(--oa-shadow-lg), inset 0 1px 0 #ffffff0d;background:linear-gradient(145deg,#0e3246cc 0%,#08233499 50%,#051423e6 100%)}.card-sailing:hover{box-shadow:var(--oa-shadow-xl), inset 0 1px 0 #ffffff14}.module-icon{border-radius:1rem;justify-content:center;align-items:center;width:64px;height:64px;margin-bottom:1rem;display:flex}.icon-anchor{background:linear-gradient(135deg,#1d4ed8,#1e40af);box-shadow:0 4px 16px #3b82f666}.icon-watch{background:linear-gradient(135deg,#15803d,#166534);box-shadow:0 4px 16px #22c55e4d}.icon-exam{background:linear-gradient(135deg,#b45309,#92400e);box-shadow:0 4px 16px #f59e0b4d}.icon-sailing{background:linear-gradient(135deg,#0ea5e9,#0284c7);box-shadow:0 4px 16px #0ea5e94d}.icon-opencpn{background:linear-gradient(135deg,#7c3aed,#5b21b6);box-shadow:0 4px 16px #7c3aed66}.feature-item{color:#fff9;align-items:center;gap:.6rem;margin-top:.5rem;font-size:.82rem;font-weight:450;display:flex}.feature-dot-anchor{background:#60a5fa;border-radius:50%;flex-shrink:0;width:5px;height:5px;box-shadow:0 0 6px #60a5fa80}.feature-dot-watch{background:#4ade80;border-radius:50%;flex-shrink:0;width:5px;height:5px;box-shadow:0 0 6px #4ade8080}.feature-dot-exam{background:#fbbf24;border-radius:50%;flex-shrink:0;width:5px;height:5px;box-shadow:0 0 6px #fbbf2480}.feature-dot-sailing{background:#22d3ee;border-radius:50%;flex-shrink:0;width:5px;height:5px;box-shadow:0 0 6px #22d3ee80}.feature-dot-opencpn{background:#c084fc;border-radius:50%;flex-shrink:0;width:5px;height:5px;box-shadow:0 0 6px #c084fc80}.launch-btn{letter-spacing:.02em;justify-content:center;align-items:center;gap:.5rem;margin-top:auto;padding-top:1.25rem;font-size:.88rem;font-weight:600;transition:all .2s;display:flex}.module-card:hover .launch-btn{gap:.75rem}.launch-btn-anchor{color:#93c5fd}.launch-btn-watch{color:#86efac}.launch-btn-exam{color:#fcd34d}.launch-btn-sailing{color:#67e8f9}.launch-btn-opencpn{color:#d8b4fe}.launch-divider{opacity:.2;background:linear-gradient(90deg,#0000,currentColor);flex:1;height:1px}.app-header{z-index:10;text-align:center;padding:3rem 1rem 2rem;animation:.8s cubic-bezier(.16,1,.3,1) both header-enter;position:relative}@keyframes header-enter{0%{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}.app-logo{filter:drop-shadow(0 4px 16px #3b82f659);width:52px;height:52px;margin:0 auto 1rem;animation:4s ease-in-out infinite logo-float}@keyframes logo-float{0%,to{transform:translateY(0)}50%{transform:translateY(-4px)}}.app-title{font-family:var(--oa-font-sans,"DM Sans", system-ui);letter-spacing:-.035em;background:linear-gradient(135deg,#f8fafc 20%,#94a3b8 80%);-webkit-text-fill-color:transparent;-webkit-background-clip:text;background-clip:text;font-size:2rem;font-weight:800;line-height:1.1}.app-subtitle{font-family:var(--oa-font-mono,"JetBrains Mono", monospace);color:#ffffff4d;letter-spacing:.16em;text-transform:uppercase;margin-top:.5rem;font-size:.72rem;font-weight:500}.content{z-index:10;max-width:960px;margin:0 auto;padding:0 1rem 2rem;position:relative}.modules-grid{grid-template-columns:1fr;gap:1rem;display:grid}@media (width>=768px){.content{padding:0 2rem 2rem}.modules-grid{grid-template-columns:repeat(2,1fr);gap:1.25rem}}@media (width>=1024px){.content{padding:0 2.5rem 2rem}.modules-grid{gap:1.5rem}}.app-footer{z-index:10;text-align:center;color:#ffffff26;font-family:var(--oa-font-mono,"JetBrains Mono", monospace);letter-spacing:.08em;padding:1.5rem 1rem;font-size:.65rem;position:relative}.loading-overlay{background:var(--oa-bg);z-index:100;justify-content:center;align-items:center;transition:opacity .4s;display:flex;position:fixed;inset:0}.loading-overlay.hidden{opacity:0;pointer-events:none}@keyframes pulse{0%,to{opacity:1}50%{opacity:.4}}.pulse{animation:1.5s ease-in-out infinite pulse}@keyframes arrow-bounce{0%,to{transform:translate(0)}50%{transform:translate(4px)}}.arrow-bounce{animation:1.5s ease-in-out infinite arrow-bounce}.update-banner{color:#fff;z-index:1000;opacity:0;pointer-events:none;background:linear-gradient(135deg,#1e40af 0%,#1e3a8a 100%);justify-content:center;align-items:center;gap:1rem;padding:1rem;transition:transform .3s,opacity .3s;display:flex;position:fixed;top:0;left:0;right:0;transform:translateY(-100%);box-shadow:0 4px 12px #0000004d}.update-banner.show{opacity:1;pointer-events:auto;transform:translateY(0)}.update-banner-content{align-items:center;gap:1rem;width:100%;max-width:480px;display:flex}.update-banner-text{flex:1;font-size:.9rem;font-weight:500}.update-btn{color:#1e40af;cursor:pointer;white-space:nowrap;background:#fff;border:none;border-radius:.5rem;padding:.5rem 1.25rem;font-size:.9rem;font-weight:600;transition:transform .15s,box-shadow .15s;box-shadow:0 2px 8px #0003}.update-btn:hover{transform:scale(1.02);box-shadow:0 4px 12px #0000004d}.update-btn:active{transform:scale(.98)}.dismiss-btn{color:#fff;cursor:pointer;white-space:nowrap;background:0 0;border:1px solid #ffffff4d;border-radius:.5rem;padding:.5rem 1rem;font-size:.85rem;transition:background .15s}.dismiss-btn:hover{background:#ffffff1a}.settings-btn{background:var(--oa-surface);border:1px solid var(--oa-border);cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:50%;justify-content:center;align-items:center;width:40px;height:40px;transition:all .2s;display:flex;position:absolute;top:1rem;right:1rem}.settings-btn:hover{background:var(--oa-surface-hover);transform:scale(1.05)}.settings-btn:active{transform:scale(.95)}.settings-modal{z-index:2000;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;pointer-events:none;background:#0009;justify-content:center;align-items:center;transition:opacity .3s;display:flex;position:fixed;inset:0}.settings-modal.show{opacity:1;pointer-events:auto}.settings-panel{background:var(--oa-bg);border:1px solid var(--oa-border);border-radius:1.25rem;width:calc(100% - 2rem);max-width:400px;margin:1rem;padding:1.75rem;transition:transform .35s cubic-bezier(.16,1,.3,1);transform:scale(.92)translateY(8px);box-shadow:0 24px 80px #0009,0 0 0 1px #ffffff0f}.settings-modal.show .settings-panel{transform:scale(1)translateY(0)}.settings-header{border-bottom:1px solid var(--oa-border);justify-content:space-between;align-items:center;margin-bottom:1.5rem;padding-bottom:1rem;display:flex}.settings-title{color:var(--oa-text);font-size:1.25rem;font-weight:700}.settings-close{border:1px solid var(--oa-border);width:32px;height:32px;color:var(--oa-text-muted);cursor:pointer;background:0 0;border-radius:50%;justify-content:center;align-items:center;transition:all .2s;display:flex}.settings-close:hover{background:var(--oa-surface);color:var(--oa-text)}.settings-item{justify-content:space-between;align-items:center;padding:1rem 0;display:flex}.settings-label{flex-direction:column;gap:.25rem;display:flex}.settings-label-text{color:var(--oa-text);font-size:.95rem;font-weight:600}.settings-label-desc{color:var(--oa-text-muted);font-size:.8rem}.toggle-switch{flex-shrink:0;width:48px;height:28px;position:relative}.toggle-switch input{opacity:0;width:0;height:0}.toggle-slider{background:var(--oa-surface);cursor:pointer;border:1px solid var(--oa-border);border-radius:14px;transition:background .3s;position:absolute;inset:0}.toggle-slider:before{content:"";background:#fff;border-radius:50%;width:20px;height:20px;transition:transform .3s;position:absolute;top:3px;left:3px;box-shadow:0 2px 4px #0003}.toggle-switch input:checked+.toggle-slider{background:linear-gradient(135deg,#3b82f6,#1d4ed8);border-color:#3b82f6}.toggle-switch input:checked+.toggle-slider:before{transform:translate(20px)}.force-update-btn{color:#fff;cursor:pointer;white-space:nowrap;background:linear-gradient(135deg,#3b82f6,#1d4ed8);border:none;border-radius:.5rem;align-items:center;gap:.5rem;padding:.6rem 1.2rem;font-size:.9rem;font-weight:600;transition:all .2s;display:flex;box-shadow:0 2px 8px #3b82f64d}.force-update-btn:hover{transform:scale(1.02);box-shadow:0 4px 12px #3b82f666}.force-update-btn:active{transform:scale(.98)}.force-update-btn:disabled{opacity:.6;cursor:not-allowed;transform:none}.force-update-btn svg{animation:none}.force-update-btn.updating svg{animation:1s linear infinite spin}@keyframes spin{0%{transform:rotate(0)}to{transform:rotate(360deg)}}.theme-switcher{background:var(--oa-surface);border:1px solid var(--oa-border);border-radius:.5rem;gap:.25rem;padding:.2rem;display:flex}.theme-btn{color:var(--oa-text-muted);cursor:pointer;white-space:nowrap;background:0 0;border:none;border-radius:.375rem;flex:1;padding:.4rem .6rem;font-size:.78rem;font-weight:500;transition:all .2s}.theme-btn:hover{color:var(--oa-text)}.theme-btn.active{background:var(--oa-btn-primary-from);color:#fff;box-shadow:0 1px 4px var(--oa-btn-primary-shadow)}.module-hidden{display:none!important}[data-theme=light] .module-card{-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}[data-theme=light] .card-anchor{background:linear-gradient(145deg,#dbeafed9 0%,#bfdbfeb3 50%,#93c5fd80 100%);box-shadow:0 4px 24px #3b82f61a,0 0 0 1px #3b82f614}[data-theme=light] .card-anchor:hover{box-shadow:0 12px 36px #3b82f626,0 0 0 1px #3b82f61f}[data-theme=light] .card-exam{background:linear-gradient(145deg,#fef3c7d9 0%,#fde68ab3 50%,#fcd34d66 100%);box-shadow:0 4px 24px #f59e0b14,0 0 0 1px #f59e0b14}[data-theme=light] .card-exam:hover{box-shadow:0 12px 36px #f59e0b24,0 0 0 1px #f59e0b1f}[data-theme=light] .card-sailing{background:linear-gradient(145deg,#cffafed9 0%,#a5f3fcb3 50%,#67e8f966 100%);box-shadow:0 4px 24px #06b6d414,0 0 0 1px #06b6d414}[data-theme=light] .card-sailing:hover{box-shadow:0 12px 36px #06b6d424,0 0 0 1px #06b6d41f}[data-theme=light] .card-watch{background:linear-gradient(145deg,#dcfce7d9 0%,#bbf7d0b3 50%,#86efac66 100%);box-shadow:0 4px 24px #22c55e14,0 0 0 1px #22c55e14}[data-theme=light] .card-watch:hover{box-shadow:0 12px 36px #22c55e24,0 0 0 1px #22c55e1f}[data-theme=light] .module-card:before{background:linear-gradient(135deg,#ffffffe6,#ffffff4d)}[data-theme=light] .module-card h2{color:#0f172a!important}[data-theme=light] .module-card p{color:#0f172aa6!important}[data-theme=light] .feature-item{color:#0f172a99}[data-theme=light] .feature-dot-anchor,[data-theme=light] .feature-dot-watch,[data-theme=light] .feature-dot-exam,[data-theme=light] .feature-dot-sailing{box-shadow:none}[data-theme=light] .feature-dot-anchor{background:#2563eb}[data-theme=light] .feature-dot-watch{background:#16a34a}[data-theme=light] .feature-dot-exam{background:#d97706}[data-theme=light] .feature-dot-sailing{background:#0891b2}[data-theme=light] .launch-btn-anchor{color:#1d4ed8}[data-theme=light] .launch-btn-exam{color:#b45309}[data-theme=light] .launch-btn-sailing{color:#0e7490}[data-theme=light] .launch-btn-watch{color:#15803d}[data-theme=light] .launch-divider{opacity:.2}[data-theme=light] .app-title{background:linear-gradient(135deg,#0f172a 20%,#475569 80%);-webkit-background-clip:text;background-clip:text}[data-theme=light] .app-subtitle{color:#0f172a59}[data-theme=light] .app-logo{filter:drop-shadow(0 4px 16px #3b82f633)}[data-theme=light] .app-footer{color:#0f172a33}[data-theme=light] .module-icon{box-shadow:0 3px 12px #00000014}[data-theme=light] .settings-panel{box-shadow:0 24px 80px #0000001f,0 0 0 1px #0000000f}.router-loading{z-index:900;justify-content:center;align-items:center;display:flex;position:fixed;inset:0}.router-spinner{border:3px solid #ffffff26;border-top-color:#3b82f6;border-radius:50%;width:40px;height:40px;animation:.7s linear infinite router-spin}@keyframes router-spin{to{transform:rotate(360deg)}}.router-back-btn{z-index:800;color:#e2e8f0;cursor:pointer;-webkit-backdrop-filter:blur(8px);background:#0f172abf;border:none;border-radius:.75rem;align-items:center;gap:.35rem;padding:.45rem .85rem;font-size:.82rem;font-weight:600;transition:background .15s;display:flex;position:fixed;top:.75rem;left:.75rem}.router-back-btn:hover{background:#0f172ae6}[data-theme=light] .router-back-btn{color:#0f172a;background:#ffffffd9}[data-theme=light] .router-back-btn:hover{background:#fffffff2}#router-outlet{min-height:100dvh}</style>
+  <script type="module" crossorigin src="/OpenAnchor/171/assets/main-XyfH7pK5.js"></script>
+  <link rel="modulepreload" crossorigin href="/OpenAnchor/171/assets/modulepreload-polyfill-P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin href="/OpenAnchor/171/assets/rolldown-runtime-BLXQ4ufn.js">
+  <link rel="modulepreload" crossorigin href="/OpenAnchor/171/assets/vendor-jspdf-BQMFrBhk.js">
+  <link rel="stylesheet" crossorigin href="/OpenAnchor/171/assets/main-C8CohrAa.css">
+  <link rel="stylesheet" crossorigin href="/OpenAnchor/171/assets/theme-C6H4rF5m.css">
+</head>
+<body class="dashboard-shell">
+    <!-- Update notification banner -->
+    <div id="updateBanner" class="update-banner" role="status" aria-live="polite">
+        <div class="update-banner-content">
+            <div class="update-banner-text">
+                <strong>Nowa wersja dostępna!</strong> Zaktualizuj aplikację, aby korzystać z najnowszych funkcji.
+            </div>
+            <button id="updateBtn" class="update-btn">Aktualizuj</button>
+            <button id="dismissBtn" class="dismiss-btn">Później</button>
+        </div>
+    </div>
+
+    <!-- PWA Install Banner -->
+    <div id="installBanner" class="update-banner" role="status" aria-live="polite">
+        <div class="update-banner-content">
+            <div class="update-banner-text">
+                <strong>Zainstaluj OpenAnchor</strong> Dodaj do ekranu głównego, aby korzystać offline.
+            </div>
+            <button id="installBtn" class="update-btn">Zainstaluj</button>
+            <button id="installDismissBtn" class="dismiss-btn">Nie teraz</button>
+        </div>
+    </div>
+
+    <!-- Animated background -->
+    <div class="ocean-bg">
+        <div class="wave wave-1"></div>
+        <div class="wave wave-2"></div>
+        <div class="wave wave-3"></div>
+    </div>
+    <div class="stars"></div>
+
+    <!-- Dashboard content (hidden when a SPA module is active) -->
+    <div id="dashboard-content">
+
+    <!-- App Header -->
+    <header class="app-header">
+        <button class="settings-btn" onclick="openSettings()" aria-label="Ustawienia">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round" width="20" height="20">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M12 1v6m0 6v6m5.2-13.2l-4.2 4.2m-6 6l-4.2 4.2M23 12h-6m-6 0H1m18.2 5.2l-4.2-4.2m-6-6l-4.2-4.2"/>
+            </svg>
+        </button>
+        <div class="brand-lockup">
+            <img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2024%2024'%20width='512'%20height='512'%3e%3c!--%20Deep%20blue%20background%20--%3e%3crect%20x='-4'%20y='-4'%20width='32'%20height='32'%20rx='6'%20fill='%230f172a'%20/%3e%3c!--%20Safe%20Zone%20Area%20--%3e%3ccircle%20cx='12'%20cy='12'%20r='9.5'%20fill='%233b82f6'%20fill-opacity='0.15'%20/%3e%3c!--%20Radar%20Ring%20--%3e%3ccircle%20cx='12'%20cy='12'%20r='6'%20fill='none'%20stroke='%231e293b'%20stroke-width='0.5'%20/%3e%3c!--%20Alert%20Boundary%20--%3e%3ccircle%20cx='12'%20cy='12'%20r='9.5'%20fill='none'%20stroke='%233b82f6'%20stroke-width='0.6'%20stroke-dasharray='1.5%201'%20/%3e%3c!--%20Anchor%20--%3e%3cpath%20d='M12%2020.5V7.5'%20fill='none'%20stroke='%23ffffff'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%20/%3e%3cpath%20d='M5.5%2011.5H3a9%209%200%200%200%2018%200h-2.5'%20fill='none'%20stroke='%23ffffff'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%20/%3e%3cpath%20d='M9.5%2011.5v1.5a2.5%202.5%200%200%200%205%200v-1.5'%20fill='none'%20stroke='%23ffffff'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%20/%3e%3ccircle%20cx='12'%20cy='4.5'%20r='2.5'%20fill='none'%20stroke='%23ffffff'%20stroke-width='1.8'%20stroke-linecap='round'%20stroke-linejoin='round'%20/%3e%3c/svg%3e" alt="" class="app-logo" onerror="this.style.display='none'">
+            <div>
+                <h1 class="app-title">OpenAnchor</h1>
+                <p class="app-subtitle">Narzędzia na wodę</p>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard-intro" aria-labelledby="dashboard-heading">
+        <p class="dashboard-eyebrow">Twój pokład cyfrowy</p>
+        <h2 id="dashboard-heading" class="dashboard-heading">Spokojniej na wodzie.</h2>
+        <p class="dashboard-lede">Nawigacja, bezpieczeństwo, organizacja wacht i wiedza żeglarska — zawsze pod ręką, również bez zasięgu.</p>
+    </section>
+
+    <!-- Main Content -->
+    <main class="content">
+        <div class="modules-grid">
+
+            <!-- Anchor Alarm -->
+            <div id="anchorModule" class="module-card card-anchor module-hidden" onclick="openModule('modules/anchor/index.html')" role="button" tabindex="0"
+                 aria-label="Otwórz Alert Kotwiczny"
+                 onkeydown="if(event.key==='Enter'||event.key===' ')openModule('modules/anchor/index.html')">
+                <div class="module-card-inner">
+                    <div class="flex items-start gap-4">
+                        <!-- Icon -->
+                        <div class="module-icon icon-anchor flex-shrink-0">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round" width="32" height="32">
+                                <circle cx="12" cy="5" r="3"/>
+                                <line x1="12" y1="22" x2="12" y2="8"/>
+                                <path d="M5 12H2a10 10 0 0 0 20 0h-3"/>
+                            </svg>
+                        </div>
+                        <!-- Title -->
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 style="font-size:1.15rem;font-weight:700;color:#f1f5f9">Alert Kotwiczny</h2>
+                            </div>
+                            <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:0.2rem">Alarm kotwiczny GPS &amp; monitoring</p>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div style="margin-top:1rem">
+                        <div class="feature-item">
+                            <span class="feature-dot-anchor"></span>
+                            <span>Monitoring GPS w czasie rzeczywistym</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot-anchor"></span>
+                            <span>4-poziomowy system alarmowy</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot-anchor"></span>
+                            <span>Mapa morska + strefa bezpieczna</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot-anchor"></span>
+                            <span>Synchronizacja Android &amp; Wear OS</span>
+                        </div>
+                    </div>
+
+                    <!-- Launch button -->
+                    <div class="launch-btn launch-btn-anchor">
+                        <span class="launch-divider"></span>
+                        <span>Uruchom</span>
+                        <svg class="arrow-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                             width="16" height="16">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Egzamin ŻJ/JSM -->
+            <div class="module-card card-exam" onclick="openModule('modules/egzamin/index.html')" role="button" tabindex="0"
+                 aria-label="Otwórz Egzamin ŻJ/JSM"
+                 onkeydown="if(event.key==='Enter'||event.key===' ')openModule('modules/egzamin/index.html')">
+                <div class="module-card-inner">
+                    <div class="flex items-start gap-4">
+                        <!-- Icon -->
+                        <div class="module-icon icon-exam flex-shrink-0">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round" width="32" height="32">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                                <path d="M8 7h8M8 11h6"/>
+                            </svg>
+                        </div>
+                        <!-- Title -->
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 style="font-size:1.15rem;font-weight:700;color:#f1f5f9">Egzamin ŻJ / JSM</h2>
+                            </div>
+                            <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:0.2rem">Nauka do egzaminu PZŻ</p>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div style="margin-top:1rem">
+                        <div class="feature-item">
+                            <span class="feature-dot-exam"></span>
+                            <span>Baza pytań egzaminacyjnych PZŻ</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot-exam"></span>
+                            <span>Tryb nauki z odpowiedziami</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot-exam"></span>
+                            <span>Symulacja egzaminu z limitem czasu</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot-exam"></span>
+                            <span>Pytania ze zdjęciami (ABC/D)</span>
+                        </div>
+                    </div>
+
+                    <!-- Launch button -->
+                    <div class="launch-btn launch-btn-exam">
+                        <span class="launch-divider"></span>
+                        <span>Uruchom</span>
+                        <svg class="arrow-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                             width="16" height="16">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wachtownik -->
+            <!-- Sailing Info -->
+            <div class="module-card card-sailing" onclick="openModule('modules/zeglowanie/index.html')" role="button" tabindex="0"
+                 aria-label="Otwórz Żeglowanie - Informacje"
+                 onkeydown="if(event.key==='Enter'||event.key===' ')openModule('modules/zeglowanie/index.html')">
+                <div class="module-card-inner">
+                    <div class="flex items-start gap-4">
+                        <!-- Icon -->
+                        <div class="module-icon icon-sailing flex-shrink-0">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round" width="32" height="32">
+                                <path d="M2 20h20"/>
+                                <path d="M6 20V6"/>
+                                <path d="M6 6l6 6 6-6"/>
+                                <path d="M18 14v6"/>
+                            </svg>
+                        </div>
+                        <!-- Title -->
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 style="font-size:1.15rem;font-weight:700;color:#f1f5f9">Żeglowanie</h2>
+                            </div>
+                            <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:0.2rem">Informacje i porady dla żeglarzy</p>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div style="margin-top:1rem">
+                        <div class="feature-item">
+                            <span class="feature-dot-sailing"></span>
+                            <span>Lista rzeczy do spakowania</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot-sailing"></span>
+                            <span>Interaktywna checklist z zapisem</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot-sailing"></span>
+                            <span>Przygotowanie do rejsu morskiego</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot-sailing"></span>
+                            <span>Praktyczne porady żeglarskie</span>
+                        </div>
+                    </div>
+
+                    <!-- Launch button -->
+                    <div class="launch-btn launch-btn-sailing">
+                        <span class="launch-divider"></span>
+                        <span>Uruchom</span>
+                        <svg class="arrow-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                             width="16" height="16">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Wachtownik -->
+            <div class="module-card card-watch" onclick="openModule('modules/wachtownik/index.html')" role="button" tabindex="0"
+                 aria-label="Otwórz Wachtownik"
+                 onkeydown="if(event.key==='Enter'||event.key===' ')openModule('modules/wachtownik/index.html')">
+                <div class="module-card-inner">
+                    <div class="flex items-start gap-4">
+                        <!-- Icon -->
+                        <div class="module-icon icon-watch flex-shrink-0">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round" width="32" height="32">
+                                <circle cx="12" cy="12" r="10"/>
+                                <polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <!-- Title -->
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 style="font-size:1.15rem;font-weight:700;color:#f1f5f9">Wachtownik</h2>
+                            </div>
+                            <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:0.2rem">Morski grafik wacht</p>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div style="margin-top:1rem">
+                        <div class="feature-item">
+                            <span class="feature-dot-watch"></span>
+                            <span>Inteligentne szablony wacht</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot-watch"></span>
+                            <span>Zarządzanie załogą i rolami</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot-watch"></span>
+                            <span>Eksport PDF &amp; kalendarze ICS</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot-watch"></span>
+                            <span>Udostępnianie przez QR kod</span>
+                        </div>
+                    </div>
+
+                    <!-- Launch button -->
+                    <div class="launch-btn launch-btn-watch">
+                        <span class="launch-divider"></span>
+                        <span>Uruchom</span>
+                        <svg class="arrow-bounce" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                             width="16" height="16">
+                            <line x1="5" y1="12" x2="19" y2="12"/>
+                            <polyline points="12 5 19 12 12 19"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OpenCPN WASM -->
+            <div class="module-card card-opencpn" onclick="window.open('https://hiosdra.github.io/opencpn-wasm/', '_blank')" role="button" tabindex="0"
+                 aria-label="Otwórz OpenCPN WASM"
+                 onkeydown="if(event.key==='Enter'||event.key===' ')window.open('https://hiosdra.github.io/opencpn-wasm/', '_blank')">
+                <div class="module-card-inner">
+                    <div class="flex items-start gap-4">
+                        <!-- Icon -->
+                        <div class="module-icon icon-opencpn flex-shrink-0">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"
+                                 stroke-linecap="round" stroke-linejoin="round" width="32" height="32">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="2" y1="12" x2="22" y2="12"/>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                        </div>
+                        <!-- Title -->
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 style="font-size:1.15rem;font-weight:700;color:#f1f5f9">OpenCPN</h2>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round" width="14" height="14">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                    <polyline points="15 3 21 3 21 9"/>
+                                    <line x1="10" y1="14" x2="21" y2="3"/>
+                                </svg>
+                            </div>
+                            <p style="font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:0.2rem">Nawigacja morska w przeglądarce</p>
+                        </div>
+                    </div>
+
+                    <!-- Features -->
+                    <div style="margin-top:1rem">
+                        <div class="feature-item">
+                            <span class="feature-dot-opencpn"></span>
+                            <span>Mapy wektorowe ENC/BSB</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot-opencpn"></span>
+                            <span>Planowanie tras i waypoints</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot-opencpn"></span>
+                            <span>AIS i śledzenie statków</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-dot-opencpn"></span>
+                            <span>Działa offline w przeglądarce</span>
+                        </div>
+                    </div>
+
+                    <!-- Launch button -->
+                    <div class="launch-btn launch-btn-opencpn">
+                        <span class="launch-divider"></span>
+                        <span>Otwórz</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"
+                             width="16" height="16">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="settings-modal" onclick="closeSettingsOnBackdrop(event)">
+        <div class="settings-panel">
+            <div class="settings-header">
+                <h2 class="settings-title">Ustawienia</h2>
+                <button class="settings-close" onclick="closeSettings()" aria-label="Zamknij">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" width="18" height="18">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="settings-item">
+                <div class="settings-label">
+                    <div class="settings-label-text">Wersja Beta</div>
+                    <div class="settings-label-desc">Funkcje eksperymentalne (Alert Kotwiczny)</div>
+                </div>
+                <label class="toggle-switch">
+                    <input type="checkbox" id="betaToggle" onchange="toggleBetaMode()">
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="settings-item" style="border-top: 1px solid var(--oa-border); padding-top: 1rem;">
+                <div class="settings-label">
+                    <div class="settings-label-text">Motyw</div>
+                    <div class="settings-label-desc">Zmień wygląd aplikacji</div>
+                </div>
+                <div class="theme-switcher">
+                    <button class="theme-btn" data-theme-value="dark" onclick="setTheme('dark')">🌙</button>
+                    <button class="theme-btn" data-theme-value="light" onclick="setTheme('light')">☀️</button>
+                    <button class="theme-btn" data-theme-value="night" onclick="setTheme('night')">🔴</button>
+                </div>
+            </div>
+            <div class="settings-item" style="border-top: 1px solid var(--oa-border); padding-top: 1rem;">
+                <div class="settings-label">
+                    <div class="settings-label-text">Wymuś aktualizację</div>
+                    <div class="settings-label-desc">Sprawdź i zainstaluj najnowszą wersję aplikacji</div>
+                </div>
+                <button id="forceUpdateBtn" class="force-update-btn" onclick="forceUpdate()">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round" stroke-linejoin="round" width="16" height="16">
+                        <path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/>
+                        <path d="M21 3v5h-5"/>
+                    </svg>
+                    Aktualizuj
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+        OpenAnchor &nbsp;·&nbsp; Morska Superapp &nbsp;·&nbsp; v2.0
+    </footer>
+
+    </div><!-- /dashboard-content -->
+
+    <!-- SPA router outlet (populated by router.ts) -->
+    <div id="router-outlet" style="display:none"></div>
+
+    <!-- Loading indicator shown during SPA module transitions -->
+    <div id="router-loading" class="router-loading" style="display:none" role="status" aria-label="Ładowanie modułu">
+        <div class="router-spinner"></div>
+    </div>
+
+</body>
+</html>
