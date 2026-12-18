@@ -19,7 +19,7 @@ permissions:
 jobs:
   e2e:
     name: PWA Playwright Tests (${{ matrix.shard }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
       matrix:
