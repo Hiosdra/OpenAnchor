@@ -102,7 +102,7 @@ jobs:
 
       - name: Comment PR with E2E coverage
         if: github.event_name == 'pull_request'
-        uses: marocchino/sticky-pull-request-comment@v3
+        uses: marocchino/sticky-pull-request-comment@v4
         with:
           header: pwa-e2e-coverage
           path: pwa/e2e-coverage-comment.md
